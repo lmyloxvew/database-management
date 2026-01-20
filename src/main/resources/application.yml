@@ -1,0 +1,17 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: library-management
+  datasource:
+    driver-class-name: org.opengauss.Driver
+    url: jdbc:opengauss://localhost:5432/library_db?currentSchema=public&useSSL=false # 修改为你的数据库地址
+    username: gaussdb
+    password: Library@123
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
