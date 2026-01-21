@@ -23,12 +23,15 @@ public class LibraryController {
         return Result.success(libraryService.getBookList());
     }
 
-    // 2. 借书 (模拟当前用户ID=2, Alice)
+    // 2. 借书
     @PostMapping("/borrow")
-    public Result<String> borrow(@RequestParam Long bookId) {
-        Long currentUserId = 2L; // 固定用户ID
+    public Result<String> borrow(@RequestParam Long bookId, HttpSession session) {
+        AppUser user = (AppUser) session.getAttribute("user");
+        if (user == null) {
+            return Result.error("未登录，请先登录");
+        }
         try {
-            libraryService.borrowBook(bookId, currentUserId);
+            libraryService.borrowBook(bookId, user.getUserId());
             return Result.success("借阅成功");
         } catch (Exception e) {
             return Result.error(e.getMessage());

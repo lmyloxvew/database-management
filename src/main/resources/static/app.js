@@ -47,6 +47,10 @@ document.addEventListener('DOMContentLoaded', () => {
             // 显示当前用户名 (优先尝试 nickname, 其次 username)
             const nameToShow = currentUser.nickname || currentUser.username || '已登录';
             apiBaseLabel.textContent = `当前用户: ${nameToShow}`;
+            const currentUserNameEl = document.getElementById('currentUserName');
+            if (currentUserNameEl) {
+                currentUserNameEl.textContent = nameToShow;
+            }
             return true;
         } catch (e) {
             console.error('检查登录失败', e);

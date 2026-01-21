@@ -10,7 +10,7 @@
 <header class="header">
   <div class="brand">
     <div class="brand__title">📚 图书管理系统（MVP）</div>
-    <div class="brand__subtitle">后端未实现登录：当前用户固定为 <b>Alice (userId=2)</b></div>
+    <div class="brand__subtitle">当前用户: <span id="currentUserName">加载中...</span></div>
   </div>
 
   <div class="header__right">
@@ -61,7 +61,7 @@
     <div id="viewLoans" class="view" hidden>
       <div class="toolbar">
         <div class="toolbar__left">
-          <span class="muted">展示当前用户（Alice, userId=2）所有 <b>未归还</b> 的借阅记录</span>
+          <span class="muted">展示当前登录用户所有 <b>未归还</b> 的借阅记录</span>
         </div>
         <div class="toolbar__right">
           <span class="muted" id="loansCount">0 条记录</span>
