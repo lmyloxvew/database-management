@@ -1,9 +1,10 @@
 package com.lib.sys.librarymanagementsystem.controller;
 
 import com.lib.sys.librarymanagementsystem.common.Result;
+import com.lib.sys.librarymanagementsystem.entity.AppUser;
 import com.lib.sys.librarymanagementsystem.entity.Book;
-import com.lib.sys.librarymanagementsystem.entity.Loan;
 import com.lib.sys.librarymanagementsystem.service.LibraryService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -36,9 +37,12 @@ public class LibraryController {
 
     // 3. 我的借阅
     @GetMapping("/my-loans")
-    public Result<List<Loan>> myLoans() {
-        Long currentUserId = 2L;
-        return Result.success(libraryService.getUserLoans(currentUserId));
+    public Result getMyLoans(HttpSession session) {
+        AppUser user = (AppUser) session.getAttribute("user");
+        if (user == null) return Result.error("未登录");
+
+        // 使用 user.getId() 去查询该用户的借阅记录
+        return Result.success(libraryService.getUserLoans(user.getUserId()));
     }
 
     // 4. 还书
