@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>图书管理系统（MVP）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="header">
+  <div class="brand">
+    <div class="brand__title">📚 图书管理系统（MVP）</div>
+    <div class="brand__subtitle">后端未实现登录：当前用户固定为 <b>Alice (userId=2)</b></div>
+  </div>
+
+  <div class="header__right">
+    <span class="pill">API: <span id="apiBaseLabel">同源 /api</span></span>
+    <button class="btn btn--ghost" id="btnRefresh" type="button">刷新</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab tab--active" id="tabBooks" role="tab" aria-selected="true" type="button">图书列表</button>
+      <button class="tab" id="tabLoans" role="tab" aria-selected="false" type="button">我的借阅</button>
+    </div>
+
+    <div class="notice" id="notice" hidden></div>
+
+    <!-- Books View -->
+    <div id="viewBooks" class="view">
+      <div class="toolbar">
+        <div class="toolbar__left">
+          <input id="bookSearch" class="input" placeholder="搜索：书名 / 作者 / ISBN / 分类（前端过滤）" />
+        </div>
+        <div class="toolbar__right">
+          <span class="muted" id="booksCount">0 本书</span>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" id="booksTable">
+          <thead>
+          <tr>
+            <th style="width: 64px;">ID</th>
+            <th>书名</th>
+            <th style="width: 180px;">作者</th>
+            <th style="width: 150px;">ISBN</th>
+            <th style="width: 140px;">分类</th>
+            <th style="width: 110px;">可借库存</th>
+            <th style="width: 120px;">操作</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Loans View -->
+    <div id="viewLoans" class="view" hidden>
+      <div class="toolbar">
+        <div class="toolbar__left">
+          <span class="muted">展示当前用户（Alice, userId=2）所有 <b>未归还</b> 的借阅记录</span>
+        </div>
+        <div class="toolbar__right">
+          <span class="muted" id="loansCount">0 条记录</span>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table class="table" id="loansTable">
+          <thead>
+          <tr>
+            <th style="width: 80px;">Loan ID</th>
+            <th>书名</th>
+            <th style="width: 180px;">借出时间</th>
+            <th style="width: 180px;">到期时间</th>
+            <th style="width: 120px;">状态</th>
+            <th style="width: 120px;">操作</th>
+          </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="muted">提示：本前端直接调用后端接口：GET /api/books, POST /api/borrow?bookId=, GET /api/my-loans, POST /api/return?loanId=</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
